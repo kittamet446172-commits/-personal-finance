@@ -172,7 +172,7 @@ export default function DashboardPage() {
 
       {/* Mascot */}
       <div className="flex justify-center py-2">
-        <img src="/mascot.svg" alt="mascot" className="w-44 h-44 object-contain animate-float" />
+        <img src="/mascot.svg" alt="mascot" className="w-44 h-44 object-contain animate-float" style={{ mixBlendMode: 'multiply' }} />
       </div>
 
       {/* Quick Actions */}
