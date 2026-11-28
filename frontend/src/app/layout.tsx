@@ -12,13 +12,13 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: 'Mone',
-  description: 'Mone — personal finance app',
+  title: 'Long Gu',
+  description: 'Long Gu — personal finance app',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Mone',
+    title: 'Long Gu',
   },
   icons: {
     apple: '/icons/apple-touch-icon.png',

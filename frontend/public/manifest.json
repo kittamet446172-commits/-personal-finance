@@ -1,7 +1,7 @@
 {
-  "name": "Mone",
-  "short_name": "Mone",
-  "description": "Mone — personal finance app",
+  "name": "Long Gu",
+  "short_name": "Long Gu",
+  "description": "Long Gu — personal finance app",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#ffffff",
