@@ -170,17 +170,6 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
 
-      {/* Net Worth */}
-      <Card>
-        <CardContent className="py-8 px-6">
-          <p className="text-sm text-muted-foreground mb-2">Net Worth</p>
-          <p className="text-4xl font-bold tracking-tight">{formatCurrency(netWorth)}</p>
-          <p className="text-xs text-muted-foreground mt-2">
-            {accounts.length} บัญชี
-          </p>
-        </CardContent>
-      </Card>
-
       {/* Quick Actions */}
       <div className="grid grid-cols-5 gap-2">
         {quickActions.map(({ href, label, icon, colored }) => (

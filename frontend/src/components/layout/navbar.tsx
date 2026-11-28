@@ -6,6 +6,8 @@ import { LogOut, Menu, Moon, Sun } from 'lucide-react'
 import { signOut, useSession } from '@/lib/auth-client'
 import { useUiStore } from '@/store/ui.store'
 import { Button } from '@/components/ui/button'
+import { useAccounts } from '@/hooks/use-accounts'
+import { formatCurrency } from '@/lib/utils'
 
 export function Navbar() {
   const { data: session } = useSession()
@@ -29,6 +31,8 @@ export function Navbar() {
   }
 
   const userImage = (session?.user as { image?: string | null })?.image
+  const { data: accounts = [] } = useAccounts()
+  const netWorth = accounts.reduce((sum, a) => sum + Number(a.balance), 0)
 
   return (
     <header className="flex h-14 items-center justify-between border-b bg-card px-4">
@@ -40,13 +44,16 @@ export function Navbar() {
       {/* Profile — left on mobile, hidden on desktop (sidebar shows it) */}
       <div className="flex items-center gap-2 md:hidden">
         {userImage ? (
-          <img src={userImage} alt="avatar" className="h-7 w-7 rounded-full object-cover" />
+          <img src={userImage} alt="avatar" className="h-8 w-8 rounded-full object-cover" />
         ) : (
-          <div className="h-7 w-7 rounded-full bg-primary flex items-center justify-center text-xs font-medium text-primary-foreground">
+          <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-xs font-medium text-primary-foreground">
             {session?.user.name?.[0]?.toUpperCase() ?? 'U'}
           </div>
         )}
-        <span className="text-sm font-medium">{session?.user.name}</span>
+        <div className="flex flex-col">
+          <span className="text-sm font-medium leading-tight">{session?.user.name}</span>
+          <span className="text-xs text-primary font-semibold leading-tight">{formatCurrency(netWorth)}</span>
+        </div>
       </div>
 
       <div className="flex items-center gap-2 ml-auto">
