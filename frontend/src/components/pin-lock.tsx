@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from 'react'
 import { Delete } from 'lucide-react'
-import { verifyPin, setSessionUnlocked } from '@/lib/pin'
+import { verifyPin, setSessionUnlocked, removePin } from '@/lib/pin'
 
 const KEYS = ['1','2','3','4','5','6','7','8','9','','0','del']
 
@@ -93,6 +93,18 @@ export function PinLock({ onUnlock }: PinLockProps) {
       {error && (
         <p className="mt-8 text-sm text-destructive">รหัส PIN ไม่ถูกต้อง</p>
       )}
+
+      <button
+        onClick={() => {
+          if (confirm('ลบ PIN และเข้าสู่ระบบใหม่?')) {
+            removePin()
+            window.location.reload()
+          }
+        }}
+        className="mt-10 text-sm text-muted-foreground underline underline-offset-4"
+      >
+        ลืม PIN?
+      </button>
     </div>
   )
 }
