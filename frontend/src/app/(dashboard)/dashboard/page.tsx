@@ -170,6 +170,39 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
 
+      {/* Mascot */}
+      <div className="flex justify-center py-2">
+        <div className="animate-float">
+          <svg viewBox="-25 5 220 175" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-44 h-36">
+            {/* Body blob */}
+            <path
+              d="M118 28 C155 26 180 52 178 90 C176 130 158 164 128 168 C118 170 108 170 98 168 C68 164 54 130 56 90 C54 50 82 30 118 28Z"
+              fill="white" stroke="#1A2E35" strokeWidth="4" strokeLinejoin="round"
+            />
+            {/* Left arm raised */}
+            <path d="M62 88 Q44 72 36 58" stroke="#1A2E35" strokeWidth="4" strokeLinecap="round"/>
+            {/* Right arm */}
+            <path d="M172 88 Q188 76 192 64" stroke="#1A2E35" strokeWidth="4" strokeLinecap="round"/>
+            {/* Megaphone cone */}
+            <path d="M36 58 L14 44 L14 72 Z" fill="#2DB4C8" stroke="#1A2E35" strokeWidth="3" strokeLinejoin="round"/>
+            {/* Megaphone bell */}
+            <path d="M14 44 C-2 40 -10 58 -2 72 L14 72Z" fill="#2DB4C8" stroke="#1A2E35" strokeWidth="3" strokeLinejoin="round"/>
+            {/* Sound lines */}
+            <line x1="-10" y1="50" x2="-20" y2="43" stroke="#1A2E35" strokeWidth="3" strokeLinecap="round"/>
+            <line x1="-12" y1="58" x2="-23" y2="58" stroke="#1A2E35" strokeWidth="3" strokeLinecap="round"/>
+            <line x1="-10" y1="66" x2="-20" y2="73" stroke="#1A2E35" strokeWidth="3" strokeLinecap="round"/>
+            {/* Eyebrows (angry/shouting) */}
+            <path d="M102 70 Q108 65 116 68" stroke="#1A2E35" strokeWidth="3" strokeLinecap="round"/>
+            <path d="M120 68 Q128 65 134 70" stroke="#1A2E35" strokeWidth="3" strokeLinecap="round"/>
+            {/* Eyes */}
+            <circle cx="110" cy="78" r="4.5" fill="#1A2E35"/>
+            <circle cx="128" cy="78" r="4.5" fill="#1A2E35"/>
+            {/* Open mouth */}
+            <path d="M106 98 Q118 116 132 98 Q128 112 118 114 Q108 112 106 98Z" fill="#1A2E35" stroke="#1A2E35" strokeWidth="2" strokeLinejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
       {/* Quick Actions */}
       <div className="grid grid-cols-5 gap-2">
         {quickActions.map(({ href, label, icon, colored }) => (

@@ -67,6 +67,12 @@
   }
 }
 
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+
 .recharts-tooltip-cursor {
   display: none;
 }
