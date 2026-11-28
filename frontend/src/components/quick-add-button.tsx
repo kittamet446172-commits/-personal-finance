@@ -149,7 +149,7 @@ export function QuickAddButton() {
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-orange-400 text-white shadow-lg active:scale-95"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg active:scale-95"
           title="บันทึกรายการด่วน"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>

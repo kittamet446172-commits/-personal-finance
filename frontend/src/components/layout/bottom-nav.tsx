@@ -62,7 +62,7 @@ export function BottomNav() {
   }
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')
-  const activeClass = 'text-[#B45309] dark:text-amber-400'
+  const activeClass = 'text-primary dark:text-primary'
   const inactiveClass = 'text-muted-foreground'
   const urgentBills = upcomingBills.filter((b) => b.daysLeft <= 3).length
 
@@ -80,7 +80,7 @@ export function BottomNav() {
         <div className="flex flex-1 items-center justify-center">
           <button
             onClick={handleOpen}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-orange-400 text-white shadow-lg -mt-5"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg -mt-5"
           >
             <Plus className="h-6 w-6" />
           </button>
