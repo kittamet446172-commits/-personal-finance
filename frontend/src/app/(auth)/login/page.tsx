@@ -83,6 +83,9 @@ export default function LoginPage() {
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
           </Button>
+          <Link href="/forgot-password" className="text-sm text-muted-foreground hover:underline">
+            ลืมรหัสผ่าน?
+          </Link>
           <p className="text-sm text-muted-foreground text-center">
             ยังไม่มีบัญชี?{' '}
             <Link href="/register" className="text-primary hover:underline">
