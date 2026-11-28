@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ShieldCheck, Plus } from 'lucide-react'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useCategories } from '@/hooks/use-categories'
+import { useCreateTransaction } from '@/hooks/use-transactions'
 import {
   Bar,
   BarChart,
@@ -146,6 +153,31 @@ export default function DashboardPage() {
   const [hoveredSlice, setHoveredSlice] = useState<{ name: string; value: number } | null>(null)
   const totalExpense = expensePieData.reduce((sum, d) => sum + d.value, 0)
 
+  const [addOpen, setAddOpen] = useState(false)
+  const [addType, setAddType] = useState<TransactionType>('EXPENSE')
+  const [addAmount, setAddAmount] = useState('')
+  const [addCategoryId, setAddCategoryId] = useState('')
+  const [addAccountId, setAddAccountId] = useState('')
+  const [addDate, setAddDate] = useState(new Date().toISOString().split('T')[0])
+  const [addDesc, setAddDesc] = useState('')
+  const { data: addCategories } = useCategories(addType)
+  const { mutate: createTransaction, isPending } = useCreateTransaction()
+
+  function handleAddOpen() {
+    setAddType('EXPENSE'); setAddAmount(''); setAddCategoryId('')
+    setAddAccountId(''); setAddDate(new Date().toISOString().split('T')[0]); setAddDesc('')
+    setAddOpen(true)
+  }
+  function handleAddType(t: TransactionType) { setAddType(t); setAddCategoryId('') }
+  function handleAddSubmit() {
+    const amt = parseFloat(addAmount)
+    if (!amt || amt <= 0 || !addCategoryId || !addAccountId) return
+    createTransaction(
+      { type: addType, amount: amt, date: addDate, categoryId: addCategoryId, accountId: addAccountId, description: addDesc || undefined },
+      { onSuccess: () => setAddOpen(false) },
+    )
+  }
+
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const touchActiveRef = useRef(false)
 
@@ -170,10 +202,63 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
 
-      {/* Mascot */}
-      <div className="flex justify-center py-2">
+      {/* Mascot + Quick Add */}
+      <div className="flex flex-col items-center gap-3 py-2">
         <img src="/mascot.svg" alt="mascot" className="w-44 h-44 object-contain animate-float" style={{ mixBlendMode: 'multiply' }} />
+        <button
+          onClick={handleAddOpen}
+          className="flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-medium text-sm shadow-md active:scale-95 transition-transform"
+        >
+          <Plus className="h-4 w-4" />
+          บันทึกรายการ
+        </button>
       </div>
+
+      {/* Quick Add Dialog */}
+      <Dialog open={addOpen} onOpenChange={setAddOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader><DialogTitle>บันทึกรายการด่วน</DialogTitle></DialogHeader>
+          <div className="space-y-4">
+            <div className="flex rounded-lg border p-1 gap-1">
+              {(['EXPENSE', 'INCOME'] as TransactionType[]).map((t) => (
+                <button key={t} onClick={() => handleAddType(t)}
+                  className={`flex-1 rounded-md py-1.5 text-sm font-medium transition-colors ${addType === t ? t === 'EXPENSE' ? 'bg-red-500 text-white' : 'bg-green-600 text-white' : 'text-muted-foreground hover:bg-muted'}`}>
+                  {t === 'EXPENSE' ? 'รายจ่าย' : 'รายรับ'}
+                </button>
+              ))}
+            </div>
+            <div className="space-y-1">
+              <Label>วันที่</Label>
+              <Input type="date" value={addDate} onChange={(e) => setAddDate(e.target.value)} />
+            </div>
+            <div className="space-y-1">
+              <Label>จำนวนเงิน</Label>
+              <Input type="number" placeholder="0.00" value={addAmount} onChange={(e) => setAddAmount(e.target.value)} min={0} autoFocus />
+            </div>
+            <div className="space-y-1">
+              <Label>หมวดหมู่</Label>
+              <Select value={addCategoryId} onValueChange={setAddCategoryId}>
+                <SelectTrigger><SelectValue placeholder="เลือกหมวดหมู่" /></SelectTrigger>
+                <SelectContent>{addCategories?.map((c) => <SelectItem key={c.id} value={c.id}>{c.icon} {c.name}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label>บัญชี</Label>
+              <Select value={addAccountId} onValueChange={setAddAccountId}>
+                <SelectTrigger><SelectValue placeholder="เลือกบัญชี" /></SelectTrigger>
+                <SelectContent>{accounts?.map((a) => <SelectItem key={a.id} value={a.id}>{a.name}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label>หมายเหตุ (ไม่บังคับ)</Label>
+              <Input placeholder="เพิ่มหมายเหตุ..." value={addDesc} onChange={(e) => setAddDesc(e.target.value)} />
+            </div>
+            <Button className="w-full" onClick={handleAddSubmit} disabled={isPending || !addAmount || !addCategoryId || !addAccountId}>
+              {isPending ? 'กำลังบันทึก...' : 'บันทึก'}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Quick Actions */}
       <div className="grid grid-cols-5 gap-2">
