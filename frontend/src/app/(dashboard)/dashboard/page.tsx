@@ -196,7 +196,6 @@ export default function DashboardPage() {
     { href: '/bills', label: 'บิล', icon: '/icons/budget.svg', colored: false },
     { href: '/categories', label: 'หมวดหมู่', icon: '/icons/receipt.svg', colored: false },
     { href: '/reports', label: 'รายงาน', icon: '/icons/report.svg', colored: false },
-    { href: '/settings', label: 'ตั้งค่า', icon: '/icons/settings.svg', colored: false },
   ]
 
   return (
