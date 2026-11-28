@@ -48,7 +48,7 @@ export function PinLock({ onUnlock }: PinLockProps) {
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background">
-      <p className="text-2xl font-bold mb-2">Personal Finance</p>
+      <p className="text-2xl font-bold mb-2">ลงกู</p>
       <p className="text-sm text-muted-foreground mb-10">กรอกรหัส PIN เพื่อเข้าใช้งาน</p>
 
       <div className={`flex gap-5 mb-12 ${shaking ? 'animate-shake' : ''}`}>

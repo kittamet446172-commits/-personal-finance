@@ -39,11 +39,11 @@ export function SplashScreen() {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
         <img
           src="/icons/icon-192.png"
-          alt="Mone"
+          alt="Long Gu"
           style={{ width: 96, height: 96, borderRadius: 24 }}
         />
         <span style={{ color: '#111827', fontSize: 24, fontWeight: 600, letterSpacing: 1 }}>
-          Mone
+          Long Gu
         </span>
       </div>
       <span
@@ -54,7 +54,7 @@ export function SplashScreen() {
           fontSize: 14,
         }}
       >
-        Personal Finance
+        ลงกู
       </span>
     </div>
   )

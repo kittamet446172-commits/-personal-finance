@@ -48,7 +48,7 @@ export default function RegisterPage() {
     <Card>
       <CardHeader>
         <CardTitle className="text-2xl">สมัครสมาชิก</CardTitle>
-        <CardDescription>Mone</CardDescription>
+        <CardDescription>Long Gu</CardDescription>
       </CardHeader>
 
       <form onSubmit={handleSubmit}>

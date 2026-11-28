@@ -58,7 +58,7 @@ export function Sidebar() {
           {sidebarOpen && (
             <div className="flex items-center gap-2">
               <img src="/icons/cat.png" alt="logo" className="w-8 h-8 shrink-0 rounded-lg" />
-              <span className="font-bold text-lg">Mone</span>
+              <span className="font-bold text-lg">Long Gu</span>
             </div>
           )}
           <Button
